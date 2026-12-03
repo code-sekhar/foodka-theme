@@ -1,5 +1,189 @@
 <?php
-function svp_scripts(){
+
+add_theme_support('title-tag');
+add_theme_support('post-thumbnails');
+remove_filter('the_content', 'wpautop');
+add_filter( 'upload_mimes', 'my_myme_types', 1, 1 );
+function my_myme_types(){
+    $mime_types['svg'] = 'images/svg+xml';
+    $mime_types['png'] = 'image/png';
+    $mime_types['webp'] = 'image/webp';
+	$mime_types['mp4'] = 'video/mp4';
+    $mime_types['svg'] = 'image/svg';  // Adding .svg extension
+    $mime_types['jpg'] = 'image/jpg';
+    $mime_types['json'] = 'application/json'; // Adding .json extension
+  
+    unset( $mime_types['xls'] );  // Remove .xls extension
+    unset( $mime_types['xlsx'] ); // Remove .xlsx extension
+  
+    return $mime_types;
+}
+//Foodka Default Code
+//Body Class
+function wp_body_classes( $classes ) {
+    $classes[] = 'class-name';
+      
+    return $classes;
+}
+add_filter( 'body_class','wp_body_classes' );
+//Logo field
+function foodka_customize_register($wp_customize) {
+
+    // Brand Title
+    $wp_customize->add_setting('foodka_brand_title', array(
+        'default'           => 'GLOBAL',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ));
+
+    $wp_customize->add_control('foodka_brand_title', array(
+        'label'    => __('Brand Title', 'foodka'),
+        'section'  => 'title_tagline',
+        'type'     => 'text',
+        'priority' => 9,
+    ));
+
+    // Brand Subtitle
+    $wp_customize->add_setting('foodka_brand_subtitle', array(
+        'default'           => 'STORIES. PEOPLE. POSSIBILITIES.',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ));
+
+    $wp_customize->add_control('foodka_brand_subtitle', array(
+        'label'    => __('Brand Subtitle', 'foodka'),
+        'section'  => 'title_tagline',
+        'type'     => 'text',
+        'priority' => 9,
+    ));
+}
+
+add_action('customize_register', 'foodka_customize_register');
+//menu logo area
+
+// logo
+function foodka_custom_logo_setup() {
+
+
+    $defaults = array(
+        'height' => 1400,
+        'width' => 1527
+    );
+    add_theme_support('custom-logo', $defaults);
+}
+
+add_action('after_setup_theme', 'foodka_custom_logo_setup'); 
+
+
+
+function your_submenu_class($menu) {
+
+	$menu = preg_replace('/ class="sub-menu"/','/ class="drop-area one one-dd" /',$menu);  
+
+	return $menu;  
+
+}
+
+add_filter('wp_nav_menu','your_submenu_class'); 
+
+
+
+
+// logo end
+//Menu code Function start
+// Register Navigation Menus
+function foodka_register_menus() {
+    register_nav_menus(array(
+        'topmenu'            => __('Top Menu', 'foodka'),
+        'footer_first_menu'  => __('Footer First Menu', 'foodka'),
+        'footer_second_menu' => __('Footer Second Menu', 'foodka'),
+        'footer_third_menu'  => __('Footer Third Menu', 'foodka'),
+        'footer_fourth_menu' => __('Footer Fourth Menu', 'foodka'),
+    ));
+}
+
+add_action('after_setup_theme', 'foodka_register_menus');
+
+
+
+class Foodka_Nav_Walker extends Walker_Nav_Menu {
+
+    public function start_el(
+        &$output,
+        $data_object,
+        $depth = 0,
+        $args = null,
+        $current_object_id = 0
+    ) {
+        $item = $data_object;
+
+        $classes = !empty($item->classes)
+            ? (array) $item->classes
+            : array();
+
+        $class_names = implode(' ', array_filter($classes));
+
+        $attributes = '';
+
+        if (!empty($item->url)) {
+            $attributes .= ' href="' . esc_url($item->url) . '"';
+        }
+
+        if (!empty($class_names)) {
+            $attributes .= ' class="' . esc_attr($class_names) . '"';
+        }
+
+        if (!empty($item->target)) {
+            $attributes .= ' target="' . esc_attr($item->target) . '"';
+        }
+
+        if (!empty($item->xfn)) {
+            $attributes .= ' rel="' . esc_attr($item->xfn) . '"';
+        }
+
+        if (!empty($item->attr_title)) {
+            $attributes .= ' title="' . esc_attr($item->attr_title) . '"';
+        }
+
+        if (!empty($item->current)) {
+            $attributes .= ' aria-current="page"';
+        }
+
+        $output .= '<a' . $attributes . '>';
+        $output .= esc_html($item->title);
+        $output .= '</a>';
+    }
+
+    public function end_el(
+        &$output,
+        $data_object,
+        $depth = 0,
+        $args = null
+    ) {
+        $output .= "\n";
+    }
+}
+//Menu Fallback Function
+function foodka_fallback_menu(){
+    echo '<ul class="list-unstyled">
+    <li>
+        <a href="#">Create a Menu</a>
+    </li>
+    </ul>
+    
+    ';
+}
+//Footer Menu Start
+function register_my_menu(){
+    register_nav_menu('footer-menu',__('Footer Menu'));
+}
+add_action('init','register_my_menu');
+
+
+
+
+
+function foodka_scripts(){
     //stylesheet   
     wp_enqueue_style('main_style',get_stylesheet_uri());
     // wp_enqueue_style('bootstrap_file',get_template_directory_uri().'/css/bootstrap.min.css');
@@ -16,9 +200,9 @@ function svp_scripts(){
        
     //attach with actions hook
 }
-add_action("wp_enqueue_scripts","svp_scripts");
+add_action("wp_enqueue_scripts","foodka_scripts");
 
-
+require_once get_template_directory() . '/inc/customizer/hero-section.php';
 
 
 ?>

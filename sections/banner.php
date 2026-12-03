@@ -1,5 +1,5 @@
 <main id="main">
-        <section class="cover-hero">
+        <!-- <section class="cover-hero">
             <img class="cover-photo" src="<?php bloginfo("template_directory"); ?>/assets/images/assets/studio.png" alt="Indrajit Lahiri on a Foodka journey">
             <div class="cover-shade"></div>
             <div class="cover-copy"><span class="kicker">FOOD. CULTURE. HUMAN CONNECTION.</span>
@@ -8,4 +8,5 @@
                 <div class="actions"><a class="btn light" href="#foodka-introduction">Meet Foodka</a><a class="btn ghost" href="#discover">Explore Foodka</a></div>
             </div>
             <span class="cover-credit">INDRAJIT LAHIRI <span>Food storyteller. Always curious.</span></span>
-        </section>
+        </section> -->
+<?php get_template_part('template-parts/home/hero'); ?>

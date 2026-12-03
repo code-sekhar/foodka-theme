@@ -9,4 +9,4 @@
                 <div class="actions"><a class="btn " href="/academy">Explore the Academy</a><a class="btn outline" href="/portals/academy">Try a sample lesson</a></div>
             </div>
         </section>
-         </main>
+         

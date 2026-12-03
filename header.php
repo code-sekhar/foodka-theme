@@ -186,14 +186,58 @@
 </head>
 
 <body>
+<?php
+   $custom_logo_id = get_theme_mod('custom_logo');
+   $logo = wp_get_attachment_image_src($custom_logo_id,'full');
+   if(has_custom_logo()){
+    $img = esc_url($logo[0]);
+   }
+?>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-        <a class="brand" href="/" aria-label="Foodka Global home"><img src="<?php bloginfo("template_directory"); ?>/assets/images/assets/logo.png" alt="Foodka"><span>GLOBAL<span class="brand-line">STORIES. PEOPLE. POSSIBILITIES.</span></span></a><button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-        <nav
-            id="nav" aria-label="Main navigation"><a href="/#discover">Discover</a><a href="/series">Series</a><a href="/studio">Studio</a><a href="/academy">Academy</a><a href="/media">Media</a><a href="/careers">Careers</a><a href="/#community">Community</a><a href="/#story">Our story</a>
-            <a
-                class="nav-contact" href="/#connect">Contact</a>
-                </nav><button class="header-search" type="button" data-open-search aria-label="Search Foodka website" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button>
-                <a
-                    class="contact" href="/#connect">Work with us</a>
+        <a class="brand logo-tag" aria-label="Foodka Global home" href="<?php echo get_site_url(); ?>" class="">
+                                    <img src="<?php echo $img; ?>" class="logo" alt="">
+                                    <span>
+                                        <?php echo esc_html(
+                                            get_theme_mod('foodka_brand_title', 'GLOBAL')
+                                        ); ?>
+                                    <span class="brand-line">
+                                        <?php echo esc_html(
+                                            get_theme_mod(
+                                                'foodka_brand_subtitle',
+                                                'STORIES. PEOPLE. POSSIBILITIES.'
+                                            )
+                                        ); ?>
+                                    </span></span>
+                                </a>
+        <!-- <a class="brand" href="/" aria-label="Foodka Global home"><img src="<?php bloginfo("template_directory"); ?>/assets/images/assets/logo.png" alt="Foodka"><span>GLOBAL<span class="brand-line">STORIES. PEOPLE. POSSIBILITIES.</span></span></a> -->
+        <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+        <!-- <nav
+            id="nav" aria-label="Main navigation">
+            <a href="/#discover">Discover</a>
+            <a href="/series">Series</a>
+            <a href="/studio">Studio</a>
+            <a href="/academy">Academy</a>
+            <a href="/media">Media</a>
+            <a href="/careers">Careers</a>
+            <a href="/#community">Community</a>
+            <a href="/#story">Our story</a>
+            <a class="nav-contact" href="/#connect">Contact</a>
+        </nav> -->
+        <nav id="nav" aria-label="Main navigation">
+
+            <?php
+            wp_nav_menu(array(
+                'theme_location' => 'topmenu',
+                'container'      => false,
+                'items_wrap'     => '%3$s',
+                'depth'          => 1,
+                'fallback_cb'    => false,
+                'walker'         => new Foodka_Nav_Walker(),
+            ));
+            ?>
+
+        </nav>
+        <button class="header-search" type="button" data-open-search aria-label="Search Foodka website" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button>
+        <a class="contact" href="/#connect">Work with us</a>
     </header>
