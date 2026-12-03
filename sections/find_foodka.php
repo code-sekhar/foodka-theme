@@ -1,4 +1,4 @@
-<section class="pad social-section" id="community">
+<!-- <section class="pad social-section" id="community">
             <div class="section-top">
                 <div><span class="kicker">THE CONVERSATION CONTINUES</span>
                     <h2>Find Foodka, everywhere.</h2>
@@ -37,4 +37,5 @@
                 <div id="social-posts"></div>
             </div>
         </section>
-  
+   -->
+<?php get_template_part('template-parts/home/social-section'); ?>

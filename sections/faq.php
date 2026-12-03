@@ -1,4 +1,4 @@
-<section class="pad event-faq" id="foodka-page-context"><span class="kicker">Foodka Global · Frequently asked questions</span>
+<!-- <section class="pad event-faq" id="foodka-page-context"><span class="kicker">Foodka Global · Frequently asked questions</span>
             <h2>Get to know Foodka.</h2>
             <details id="faq-1">
                 <summary>What is Foodka Global?</summary>
@@ -41,6 +41,10 @@
                 <p>Use the contact form on this page to send a project enquiry to Foodka’s protected team inbox. You can also email foodkaseries@gmail.com or call +91 62906 15317 or +91 70039 59082. Include your brand or publication, project type and intended
                     schedule.</p>
             </details>
-        </section>
-
+        </section> -->
+<?php
+get_template_part(
+    'template-parts/home/faq-section'
+);
+?>
 </main>

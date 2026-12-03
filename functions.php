@@ -175,13 +175,117 @@ function foodka_fallback_menu(){
 }
 //Footer Menu Start
 function register_my_menu(){
-    register_nav_menu('footer-menu',__('Footer Menu'));
+    register_nav_menus(
+        array(
+            'primary_menu' => __('Primary Menu', 'foodka'),
+            'footer_menu'  => __('Footer Menu', 'foodka'),
+        )
+    );
+    
 }
 add_action('init','register_my_menu');
 
+/**
+ * Register Footer Navigation Menu.
+ */
+function foodka_register_footer_menu() {
 
+    register_nav_menus(
+        array(
+            'footer_menu' => __('Footer Menu', 'foodka'),
+        )
+    );
+}
 
+add_action(
+    'after_setup_theme',
+    'foodka_register_footer_menu'
+);
 
+/**
+ * Footer Menu Walker.
+ *
+ * Preserves the original anchor-only HTML structure.
+ */
+class Foodka_Footer_Menu_Walker extends Walker_Nav_Menu {
+
+    public function start_lvl(
+        &$output,
+        $depth = 0,
+        $args = null
+    ) {
+        // No submenu wrapper.
+    }
+
+    public function end_lvl(
+        &$output,
+        $depth = 0,
+        $args = null
+    ) {
+        // No submenu wrapper.
+    }
+
+    public function start_el(
+        &$output,
+        $data_object,
+        $depth = 0,
+        $args = null,
+        $current_object_id = 0
+    ) {
+
+        $item = $data_object;
+
+        $url = !empty($item->url)
+            ? $item->url
+            : '#';
+
+        $title = $item->title;
+
+        $target = !empty($item->target)
+            ? $item->target
+            : '';
+
+        $rel = !empty($item->xfn)
+            ? $item->xfn
+            : '';
+
+        if ($target === '_blank') {
+
+            $rel = trim(
+                $rel . ' noopener noreferrer'
+            );
+        }
+
+        $output .= '<a href="' . esc_url($url) . '"';
+
+        if ($target) {
+
+            $output .= ' target="' .
+                esc_attr($target) . '"';
+        }
+
+        if ($rel) {
+
+            $output .= ' rel="' .
+                esc_attr($rel) . '"';
+        }
+
+        $output .= '>';
+
+        $output .= esc_html($title);
+
+        $output .= '</a>';
+    }
+
+    public function end_el(
+        &$output,
+        $data_object,
+        $depth = 0,
+        $args = null
+    ) {
+        // No closing list item.
+    }
+}
 
 function foodka_scripts(){
     //stylesheet   
@@ -242,6 +346,55 @@ function foodka_discovery_scripts() {
 
 add_action('wp_enqueue_scripts', 'foodka_discovery_scripts');
 
+
+function foodka_social_section_assets() {
+
+    if (!is_front_page()) {
+        return;
+    }
+
+    $css_path = get_template_directory() .
+        '/assets/css/social-section.css';
+
+    $js_path = get_template_directory() .
+        '/assets/js/social-section.js';
+
+    wp_enqueue_style(
+        'foodka-social-section',
+        get_template_directory_uri() .
+            '/assets/css/social-section.css',
+        array(),
+        filemtime($css_path)
+    );
+
+    wp_enqueue_script(
+        'foodka-social-section',
+        get_template_directory_uri() .
+            '/assets/js/social-section.js',
+        array(),
+        filemtime($js_path),
+        true
+    );
+
+    wp_localize_script(
+        'foodka-social-section',
+        'foodkaSocial',
+        array(
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+
+            'nonce' => wp_create_nonce(
+                'foodka_refresh_feeds'
+            ),
+        )
+    );
+}
+
+add_action(
+    'wp_enqueue_scripts',
+    'foodka_social_section_assets',
+    30
+);
+
 // Creator / Our Story Section
 require_once get_template_directory() . '/inc/customizer/creator-section.php';
 
@@ -264,6 +417,41 @@ require_once get_template_directory() . '/inc/customizer/media-section.php';
 
 // Media Custom Post Type
 require_once get_template_directory() . '/inc/post-types/media.php';
+
+
+
+// Journal Custom Post Type
+require_once get_template_directory() . '/inc/post-types/journal.php';
+
+// Journal Section Customizer
+require_once get_template_directory() . '/inc/customizer/journal-section.php';
+
+
+
+// Social Section Customizer
+require_once get_template_directory() . '/inc/customizer/social-section.php';
+
+
+// Social Posts Custom Post Type
+require_once get_template_directory() . '/inc/post-types/social-post.php';
+
+
+// YouTube Integration
+require_once get_template_directory() . '/inc/integrations/youtube-feed.php';
+
+// Universe Section Customizer.
+require_once get_template_directory() . '/inc/customizer/universe-section.php';
+
+// Universe Cards Post Type.
+require_once get_template_directory() . '/inc/post-types/universe-card.php';
+
+
+// FAQ Post Type.
+require_once get_template_directory() . '/inc/post-types/faq.php';
+
+
+// Footer Customizer.
+require_once get_template_directory() . '/inc/customizer/footer.php';
 
 
 ?>

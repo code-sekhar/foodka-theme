@@ -1,0 +1,275 @@
+/* ========================================
+   Social Community Section
+======================================== */
+
+.social-section {
+    background: #eff3e9;
+}
+
+.social-section .social-intro {
+    max-width: 780px;
+    margin: 24px 0 30px;
+    line-height: 1.8;
+    color: #626c60;
+}
+
+
+/* Social Channel Grid */
+
+.social-section .social-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+
+/* Social Channel Card */
+
+.social-section .social-channel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    min-height: 290px;
+    padding: 22px;
+    border: 1px solid #d9ded3;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.social-channel .kicker {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: none;
+}
+
+.social-channel .channel-handle {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #626c60;
+    text-decoration: none;
+}
+
+
+/* Social Statistics */
+
+.channel-stat {
+    display: flex;
+    flex-direction: column;
+    margin: 24px 0;
+}
+
+.channel-count {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    color: #191e1b;
+}
+
+.channel-label {
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.channel-extra {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #737b70;
+}
+
+
+/* Last Checked Time */
+
+.channel-freshness {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: auto;
+    margin-bottom: 18px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #737b70;
+}
+
+.social-channel .text-link {
+    font-size: 12px;
+}
+
+
+/* Feed Notes */
+
+.social-section .feed-note {
+    margin-top: 24px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #737b70;
+}
+
+
+/* Latest YouTube Videos */
+
+.social-section .videos-heading {
+    margin-top: 60px;
+    margin-bottom: 30px;
+}
+
+.social-section .journal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+}
+
+.social-section .journal-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid #d9ded3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    text-decoration: none;
+    color: inherit;
+}
+
+.social-section .journal-card-image {
+    width: 100%;
+    aspect-ratio: 2.65 / 1;
+    overflow: hidden;
+}
+
+.social-section .journal-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.social-section .journal-card-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    padding: 24px;
+}
+
+.social-section .journal-card-copy .kicker {
+    font-size: 11px;
+    color: #526e59;
+}
+
+.social-section .journal-card-copy h3 {
+    margin: 16px 0;
+    font-size: 24px;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+}
+
+.social-section .journal-date {
+    margin-bottom: 18px;
+    font-size: 13px;
+    color: #737b70;
+}
+
+.social-section .journal-card-copy .text-link {
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+
+/* Across Our Social Channels */
+
+.social-section .public-posts {
+    margin-top: 50px;
+    padding-top: 45px;
+    border-top: 1px solid #d3dacf;
+}
+
+.social-section .public-posts h3 {
+    margin-bottom: 28px;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.social-section #social-posts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.social-post-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.social-post-group h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.social-post-group .text-link {
+    font-size: 13px;
+}
+
+
+/* Refresh Button */
+
+#refresh-feeds:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* Tablet */
+
+@media (max-width: 991px) {
+
+    .social-section .social-grid,
+    .social-section .journal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .social-section #social-posts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 575px) {
+
+    .social-section .social-grid,
+    .social-section .journal-grid,
+    .social-section #social-posts {
+        grid-template-columns: 1fr;
+    }
+
+    .social-section .social-channel {
+        min-height: 260px;
+        padding: 20px;
+    }
+
+    .social-section .journal-card-copy {
+        padding: 20px;
+    }
+
+    .social-section .journal-card-copy h3 {
+        font-size: 21px;
+    }
+
+    .social-section .journal-card-image {
+        aspect-ratio: 2 / 1;
+    }
+
+    .channel-count {
+        font-size: 32px;
+    }
+
+}

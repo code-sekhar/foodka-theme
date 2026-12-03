@@ -1,4 +1,4 @@
-<section class="pad journal-section" id="journal">
+<!-- <section class="pad journal-section" id="journal">
             <div class="section-top">
                 <div><span class="kicker">FROM INDRAJIT’S JOURNAL · MOHA MUSHKIL</span>
                     <h2>More places. More stories.</h2>
@@ -19,4 +19,5 @@
             </div>
             <p class="feed-note" id="journal-freshness"></p>
         </section>
-          
+           -->
+<?php get_template_part('template-parts/home/journal'); ?>
