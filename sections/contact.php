@@ -19,5 +19,3 @@
             </form>
             </div>
         </section>
-
-</main>

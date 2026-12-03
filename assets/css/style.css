@@ -6772,3 +6772,6 @@ footer .footer-contact .footer-email {
         font-size: 15px
     }
 }
+#discovery-results .editorial-card[hidden] {
+    display: none !important;
+}

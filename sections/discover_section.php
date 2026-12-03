@@ -1,4 +1,4 @@
-<section class="pad discover-section" id="discover">
+<!-- <section class="pad discover-section" id="discover">
             <div class="section-top">
                 <div><span class="kicker">FIND YOUR NEXT DISCOVERY</span>
                     <h2>Follow your appetite.</h2>
@@ -66,4 +66,5 @@
                 </a>
             </div>
         </section>
-  
+   -->
+        <?php get_template_part('template-parts/home/discover'); ?>

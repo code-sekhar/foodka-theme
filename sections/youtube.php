@@ -1,4 +1,4 @@
-<section class="pad foodka-introduction" id="foodka-introduction" aria-labelledby="foodka-introduction-title">
+<!-- <section class="pad foodka-introduction" id="foodka-introduction" aria-labelledby="foodka-introduction-title">
             <div class="intro-section-heading">
                 <div><span class="kicker">THE FOODKA INTRODUCTION</span>
                     <h2 id="foodka-introduction-title">Meet Foodka.<br>One story at a time.</h2>
@@ -12,4 +12,5 @@
                 <p id="foodka-intro-status"
                     role="status" aria-live="polite"></p>
             </div>
-        </section>
+        </section> -->
+<?php get_template_part('template-parts/home/introduction'); ?>

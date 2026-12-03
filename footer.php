@@ -1,4 +1,4 @@
-   <?php wp_footer(); ?>
+  
    <footer>
         <div class="footer-top">
             <div class="footer-identity"><a class="footer-word" href="/">FOODKA<span>GLOBAL</span></a>
@@ -20,17 +20,17 @@
         </div>
         <div class="footer-bottom"><span>© 2026 Foodka Global · A Hungrybaaj Media brand</span><span>Concept website · Demo experiences only</span><a href="/ecosystem">Explore all platforms</a></div>
     </footer>
-    <script src="/certificates.js?v=20261128registry"></script>
-    <script src="/careers.js?v=20261128forms"></script>
-    <script src="/studio-portfolio.js?v=20261128sound"></script>
-    <script src="/course.js?v=20261128registry"></script>
-    <script src="/experiences.js?v=20261128faq10"></script>
-    <script src="/media.js?v=20261128media"></script>
-    <script src="/page-context.js?v=20261128forms"></script>
-    <script src="/forms.js?v=20261128sound"></script>
-    <script src="/home-intro.js?v=20261128intro"></script>
-    <script src="/app.js?v=20261128intro"></script>
-    <script src="/social.js?v=20261128studio"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/certificates.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/careers.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/studio-portfolio.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/course.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/experiences.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/media.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/page-context.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/forms.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/home-intro.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/app.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/social.js"></script>
     <dialog id="site-search-dialog" class="site-search-dialog" aria-labelledby="site-search-title"><button type="button" id="close-site-search" class="photo-dialog-close">Close search</button>
         <h2 id="site-search-title">Search Foodka.</h2>
         <form action="/search" method="get" class="site-search-form" role="search"><label for="header-search-input">What are you looking for?</label>
@@ -38,8 +38,9 @@
         </form>
         <div id="header-search-results" class="site-search-results" aria-live="polite"></div>
     </dialog>
-    <script src="/search-core.js?v=20261128careers"></script>
-    <script src="/site-search.js?v=20261128careers"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/search-core.js"></script>
+    <script src="<?php bloginfo("template_directory"); ?>/assets/js/site-search.js"></script>
+     <?php wp_footer(); ?>
 </body>
 
 </html>

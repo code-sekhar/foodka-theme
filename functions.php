@@ -201,8 +201,52 @@ function foodka_scripts(){
     //attach with actions hook
 }
 add_action("wp_enqueue_scripts","foodka_scripts");
-
+// Featured Image Support
+add_action('after_setup_theme', function () {
+    add_theme_support('post-thumbnails');
+});
+// Homepage Hero Section
 require_once get_template_directory() . '/inc/customizer/hero-section.php';
+
+// Homepage Introduction Section
+require_once get_template_directory() . '/inc/customizer/introduction-section.php';
+
+// Homepage Audience Section
+require_once get_template_directory() . '/inc/customizer/audience-section.php';
+
+
+
+// Discover Section Customizer
+require_once get_template_directory() .
+    '/inc/customizer/discover-section.php';
+
+// Discovery Custom Post Type
+require_once get_template_directory() .
+    '/inc/post-types/discovery.php';
+
+// Discovery Filter Script
+function foodka_discovery_scripts() {
+
+    if (is_front_page()) {
+
+        wp_enqueue_script(
+            'foodka-discovery',
+            get_template_directory_uri() . '/assets/js/discovery.js',
+            array(),
+            '1.0.0',
+            true
+        );
+
+    }
+}
+
+add_action('wp_enqueue_scripts', 'foodka_discovery_scripts');
+
+// Creator / Our Story Section
+require_once get_template_directory() . '/inc/customizer/creator-section.php';
+
+// Studio / For Brands Section
+require_once get_template_directory() . '/inc/customizer/studio-section.php';
 
 
 ?>
