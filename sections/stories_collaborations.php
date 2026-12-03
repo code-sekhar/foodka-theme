@@ -1,4 +1,4 @@
- <section class="pad brand-collaborations" id="brand-collaborations">
+ <!-- <section class="pad brand-collaborations" id="brand-collaborations">
             <div class="brand-collab-heading">
                 <div><span class="kicker">BRANDS THAT HAVE SHARED OUR JOURNEY</span>
                     <h2>Good stories.<br>Great collaborations.</h2>
@@ -24,4 +24,6 @@
             <div class="brand-collab-bottom">
                 <p>A selection of collaborations across the Foodka journey.</p><a class="btn outline" href="/studio#studio-contact">Make your brand part of the story</a></div>
         </section>
-         
+          -->
+
+<?php get_template_part('template-parts/home/brands'); ?>

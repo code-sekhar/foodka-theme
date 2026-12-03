@@ -1,4 +1,4 @@
-<section class="pad academy-feature">
+<!-- <section class="pad academy-feature">
             <div class="academy-art"><span class="kicker">FOODKA ACADEMY</span>
                 <div class="academy-stack"><span>YOUR IDEA.</span><span>YOUR KITCHEN.</span><span>YOUR NEXT CHAPTER.</span></div>
                 <div class="academy-mini">FOOD KNOWLEDGE.<br>REAL-WORLD AMBITION.</div>
@@ -9,4 +9,5 @@
                 <div class="actions"><a class="btn " href="/academy">Explore the Academy</a><a class="btn outline" href="/portals/academy">Try a sample lesson</a></div>
             </div>
         </section>
-         
+          -->
+<?php get_template_part('template-parts/home/academy'); ?>

@@ -249,4 +249,21 @@ require_once get_template_directory() . '/inc/customizer/creator-section.php';
 require_once get_template_directory() . '/inc/customizer/studio-section.php';
 
 
+// Brand Collaborations Customizer
+require_once get_template_directory() . '/inc/customizer/brands-section.php';
+
+// Brand Custom Post Type
+require_once get_template_directory() . '/inc/post-types/brand.php';
+
+// Academy Section Customizer
+require_once get_template_directory() . '/inc/customizer/academy-section.php';
+
+
+// Media Section Customizer
+require_once get_template_directory() . '/inc/customizer/media-section.php';
+
+// Media Custom Post Type
+require_once get_template_directory() . '/inc/post-types/media.php';
+
+
 ?>

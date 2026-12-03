@@ -1,4 +1,4 @@
-<section class="pad media-home" id="media">
+<!-- <section class="pad media-home" id="media">
             <div class="section-top">
                 <div><span class="kicker">FOODKA IN THE MEDIA</span>
                     <h2>Stories beyond<br>our own screen.</h2>
@@ -27,4 +27,6 @@
                 </a>
             </div>
         </section>
-      
+       -->
+
+<?php get_template_part('template-parts/home/media'); ?>
