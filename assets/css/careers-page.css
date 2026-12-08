@@ -1,0 +1,73 @@
+/* Career Filter */
+
+#career-jobs .career-job[hidden],
+#career-empty[hidden] {
+    display: none !important;
+}
+
+.career-filters button {
+    cursor: pointer;
+}
+
+/* Application Form */
+
+#career-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#career-form .form-trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+#career-review:empty {
+    display: none;
+}
+
+#career-review {
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+#career-review.is-success {
+    background: #edf4e8;
+    color: #123b2c;
+    border: 1px solid #cbdcc6;
+}
+
+#career-review.is-error {
+    background: #fff0f0;
+    color: #a32222;
+    border: 1px solid #efc4c4;
+}
+
+/* Job Details */
+
+.career-role-dialog {
+    width: min(720px, calc(100% - 32px));
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.career-role-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.career-role-content {
+    margin: 24px 0;
+    line-height: 1.7;
+}
+
+.career-role-content ul {
+    padding-left: 22px;
+}
+
+.career-copy-status {
+    overflow-wrap: anywhere;
+}

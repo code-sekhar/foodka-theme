@@ -47,7 +47,7 @@ function bindHomeIntroduction() {
             }
         });
     };
-    if (window.YT ? .Player) create();
+    if (window.YT?.Player) create();
     else {
         const previous = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = () => {

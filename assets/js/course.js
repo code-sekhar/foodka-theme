@@ -1,4 +1,4 @@
-const courseEscape = s => String(s ? ? '').replace(/[&<>"']/g, c => ({
+const courseEscape = s => String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',

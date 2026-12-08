@@ -7,7 +7,7 @@
 
     get_template_part('template-parts/global/footer-section');
 
- wp_footer(); ?>
+ ?>
 
     <script src="<?php bloginfo("template_directory"); ?>/assets/js/certificates.js"></script>
     <script src="<?php bloginfo("template_directory"); ?>/assets/js/careers.js"></script>
@@ -29,7 +29,10 @@
     </dialog>
     <script src="<?php bloginfo("template_directory"); ?>/assets/js/search-core.js"></script>
     <script src="<?php bloginfo("template_directory"); ?>/assets/js/site-search.js"></script>
-   
+   <?php 
+ wp_footer();
+
+?>
 </body>
 
 </html>

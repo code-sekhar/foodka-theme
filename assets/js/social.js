@@ -32,7 +32,7 @@
         }, 300000);
         return;
     }
-    const escape = s => String(s ? ? '').replace(/[&<>"']/g, c => ({
+    const escape = s => String(s ?? '').replace(/[&<>"']/g, c => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',

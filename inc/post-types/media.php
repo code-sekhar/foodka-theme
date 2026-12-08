@@ -268,3 +268,155 @@ add_action(
     'save_post_foodka_media',
     'foodka_save_media_meta'
 );
+
+
+
+
+
+
+
+
+function foodka_media_coverage_type()
+{
+    return 'foodka_media';
+}
+
+/*
+|--------------------------------------------------------------------------
+| Media Coverage Categories
+|--------------------------------------------------------------------------
+*/
+
+function foodka_register_media_page_taxonomy()
+{
+    $post_type = foodka_media_coverage_type();
+
+    if (!post_type_exists($post_type)) {
+        return;
+    }
+
+    register_taxonomy(
+        'foodka_media_category',
+        [$post_type],
+        [
+            'labels' => [
+                'name' => 'Media Categories',
+                'singular_name' => 'Media Category',
+                'add_new_item' => 'Add New Media Category',
+            ],
+            'public' => false,
+            'show_ui' => true,
+            'show_in_rest' => true,
+            'show_admin_column' => true,
+            'hierarchical' => true,
+            'rewrite' => false,
+        ]
+    );
+}
+
+add_action(
+    'init',
+    'foodka_register_media_page_taxonomy',
+    20
+);
+
+/*
+|--------------------------------------------------------------------------
+| Coverage Details
+|--------------------------------------------------------------------------
+*/
+
+function foodka_media_page_coverage_meta_box($post)
+{
+    wp_nonce_field(
+        'foodka_media_coverage_save',
+        'foodka_media_coverage_nonce'
+    );
+
+    $fields = [
+        'publisher' => 'Publisher Name',
+        'url' => 'Article / Video URL',
+        'link_text' => 'Link Text (Optional)',
+    ];
+
+    foreach ($fields as $key => $label) {
+
+        $value = get_post_meta(
+            $post->ID,
+            '_foodka_media_page_' . $key,
+            true
+        );
+
+        ?>
+
+        <p>
+            <label for="foodka_media_page_<?php echo esc_attr($key); ?>">
+                <strong><?php echo esc_html($label); ?></strong>
+            </label>
+
+            <input
+                class="widefat"
+                type="<?php echo $key === 'url' ? 'url' : 'text'; ?>"
+                id="foodka_media_page_<?php echo esc_attr($key); ?>"
+                name="foodka_media_page_<?php echo esc_attr($key); ?>"
+                value="<?php echo esc_attr($value); ?>"
+            >
+        </p>
+
+        <?php
+    }
+
+    echo '<p>Use Featured Image for the publisher logo. If no image is available, the publisher name will be displayed.</p>';
+}
+
+add_action('add_meta_boxes', function () {
+
+    add_meta_box(
+        'foodka_media_page_coverage_details',
+        'Media Page Coverage Details',
+        'foodka_media_page_coverage_meta_box',
+        foodka_media_coverage_type(),
+        'normal',
+        'high'
+    );
+});
+
+add_action('save_post', function ($post_id) {
+
+    if (
+        get_post_type($post_id) !== foodka_media_coverage_type() ||
+        !isset($_POST['foodka_media_coverage_nonce']) ||
+        !wp_verify_nonce(
+            sanitize_text_field(
+                wp_unslash($_POST['foodka_media_coverage_nonce'])
+            ),
+            'foodka_media_coverage_save'
+        ) ||
+        !current_user_can('edit_post', $post_id) ||
+        wp_is_post_revision($post_id) ||
+        wp_is_post_autosave($post_id)
+    ) {
+        return;
+    }
+
+    foreach (['publisher', 'url', 'link_text'] as $key) {
+
+        $field = 'foodka_media_page_' . $key;
+
+        if (!isset($_POST[$field])) {
+            continue;
+        }
+
+        $value = wp_unslash($_POST[$field]);
+
+        $value = $key === 'url'
+            ? esc_url_raw($value, ['http', 'https'])
+            : sanitize_text_field($value);
+
+        update_post_meta(
+            $post_id,
+            '_foodka_media_page_' . $key,
+            $value
+        );
+    }
+});

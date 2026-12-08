@@ -1,4 +1,4 @@
-const certificateEsc = s => String(s ? ? '').replace(/[&<>"']/g, c => ({
+const certificateEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',

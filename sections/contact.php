@@ -1,4 +1,4 @@
-<section class="pad connect" id="connect">
+<!-- <section class="pad connect" id="connect">
             <div>
                 <div class="eyebrow">Good things start with a conversation</div>
                 <h2>Let’s make<br>something matter.</h2>
@@ -18,4 +18,7 @@
             <div class="submission-result" role="status" aria-live="polite"></div>
             </form>
             </div>
-        </section>
+        </section> -->
+<?php
+get_template_part('template-parts/home/contact-section');
+?>

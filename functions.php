@@ -395,6 +395,35 @@ add_action(
     30
 );
 
+
+function foodka_studio_enqueue_page_assets()
+{
+    if (
+        !is_page('studio') &&
+        !is_page_template('page-studio.php')
+    ) {
+        return;
+    }
+
+    $path = '/assets/js/studio-dynamic.js';
+
+    if (file_exists(get_theme_file_path($path))) {
+
+        wp_enqueue_script(
+            'foodka-studio-dynamic',
+            get_theme_file_uri($path),
+            array(),
+            filemtime(get_theme_file_path($path)),
+            true
+        );
+
+    }
+}
+
+add_action(
+    'wp_enqueue_scripts',
+    'foodka_studio_enqueue_page_assets'
+);
 // Creator / Our Story Section
 require_once get_template_directory() . '/inc/customizer/creator-section.php';
 
@@ -454,4 +483,172 @@ require_once get_template_directory() . '/inc/post-types/faq.php';
 require_once get_template_directory() . '/inc/customizer/footer.php';
 
 
+//Contact Section Customizer.
+require_once get_template_directory() . '/inc/customizer/contact.php';
+
+
+//require_once get_template_directory() . '/inc/customizer/academy.php';
+
+// Academy Customizer.
+require_once get_template_directory() . '/inc/customizer/academy.php';
+
+
+// //Testimonials Custom Post Type.
+ require_once get_template_directory() . '/inc/post-types/testimonials.php';
+
+
+// Studio Page Customizer.
+require_once get_template_directory() . '/inc/customizer/studio.php';
+
+// Studio Custom Post Types.
+require_once get_template_directory() . '/inc/post-types/studio.php';
+
+require_once get_template_directory() . '/inc/helpers/studio.php';
+
+// Foodka Series Page
+require_once get_template_directory() . '/inc/post-types/series.php';
+
+require_once get_template_directory() . '/inc/customizer/series.php';
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Media Page Customizer
+|--------------------------------------------------------------------------
+*/
+
+$media_customizer_file = get_template_directory()
+    . '/inc/customizer/media.php';
+
+if (is_readable($media_customizer_file)) {
+    require_once $media_customizer_file;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Media Page Post Types
+|--------------------------------------------------------------------------
+*/
+
+$media_post_types_file = get_template_directory()
+    . '/inc/post-types/media_post.php';
+
+if (is_readable($media_post_types_file)) {
+    require_once $media_post_types_file;
+}
+
+/*
+|--------------------------------------------------------------------------
+| Media Page JavaScript
+|--------------------------------------------------------------------------
+*/
+
+add_action('wp_enqueue_scripts', function () {
+
+    if (!is_page_template('page-media.php')) {
+        return;
+    }
+
+    $file = get_theme_file_path(
+        '/assets/js/media-page.js'
+    );
+
+    if (is_readable($file)) {
+
+        wp_enqueue_script(
+            'foodka-media-page',
+            get_theme_file_uri('/assets/js/media-page.js'),
+            [],
+            filemtime($file),
+            true
+        );
+    }
+});
+
+
+
+
+
+/*
+|--------------------------------------------------------------------------
+| Foodka Careers Page
+|--------------------------------------------------------------------------
+*/
+
+require_once get_template_directory() . '/inc/customizer/careers.php';
+
+require_once get_template_directory() . '/inc/post-types/careers.php';
+
+$career_handler = get_template_directory() . '/inc/handlers/career-application.php';
+
+if (is_readable($career_handler)) {
+    require_once $career_handler;
+}
+/*
+|--------------------------------------------------------------------------
+| Career Page Assets
+|--------------------------------------------------------------------------
+*/
+
+function foodka_enqueue_career_assets()
+{
+    if (!is_page_template('page-careers.php')) {
+        return;
+    }
+
+    $css = '/assets/css/careers-page.css';
+
+    $js = '/assets/js/careers-page.js';
+
+    $directory = get_template_directory();
+
+    $uri = get_template_directory_uri();
+
+    if (is_file($directory . $css)) {
+
+        wp_enqueue_style(
+            'foodka-careers-page',
+            $uri . $css,
+            [],
+            filemtime($directory . $css)
+        );
+    }
+
+    if (is_file($directory . $js)) {
+
+        wp_enqueue_script(
+            'foodka-careers-page',
+            $uri . $js,
+            [],
+            filemtime($directory . $js),
+            true
+        );
+    }
+}
+
+add_action(
+    'wp_enqueue_scripts',
+    'foodka_enqueue_career_assets'
+);
+
+
+
+
+
+$career_cf7_file = get_template_directory()
+    . '/inc/handlers/career-cf7.php';
+
+if (is_readable($career_cf7_file)) {
+    require_once $career_cf7_file;
+}
+
+
+
+
+
+
+
+
 ?>
+

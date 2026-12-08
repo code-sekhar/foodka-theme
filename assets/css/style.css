@@ -501,7 +501,8 @@ h2 {
 }
 
 .connect p {
-    max-width: 470px
+    max-width: 100%;
+    width: 100%;
 }
 
 .connect-side {
@@ -518,7 +519,9 @@ h2 {
     display: inline-flex;
     font-size: 14px
 }
-
+.connect-side{
+    width: 50%;
+}
 footer {
     background: var(--green);
     color: #edf1e9;
@@ -6691,7 +6694,236 @@ footer .footer-contact .footer-email {
     outline-color: #143e2c
 }
 
+
+/* =========================================
+   Foodka Contact Form 7
+========================================= */
+
+.foodka-contact-form {
+    width: 100%;
+    margin-top: 30px;
+}
+
+.foodka-contact-form h3 {
+    margin: 0 0 24px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.foodka-contact-form .wpcf7 {
+    width: 100%;
+}
+
+.foodka-contact-form .wpcf7-form {
+    width: 100%;
+    margin: 0;
+}
+
+.foodka-contact-form .wpcf7-form p {
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.foodka-contact-form label {
+    display: block;
+    width: 100%;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.foodka-contact-form label > span:not(.wpcf7-form-control-wrap) {
+    font-weight: 400;
+}
+
+.foodka-contact-form .wpcf7-form-control-wrap {
+    display: block;
+    width: 100%;
+    margin-top: 7px;
+}
+.foodka-contact-form .wpcf7-form p{
+    margin-bottom: 0px !important;
+}
+#media-results .media-card[hidden] {
+    display: none !important;
+}
+/* Form Fields */
+
+.foodka-contact-form input:not([type="checkbox"]):not([type="submit"]):not([type="hidden"]),
+.foodka-contact-form select,
+.foodka-contact-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    background: #ffffff;
+    color: #17211b;
+    border: 1px solid #9a9a82;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.foodka-contact-form input:not([type="checkbox"]):not([type="submit"]):not([type="hidden"]),
+.foodka-contact-form select {
+    min-height: 48px;
+}
+
+.foodka-contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.foodka-contact-form input:focus,
+.foodka-contact-form select:focus,
+.foodka-contact-form textarea:focus {
+    border-color: #123d2c;
+    outline: 2px solid rgba(18, 61, 44, 0.2);
+}
+
+
+/* Consent Checkbox */
+
+.foodka-contact-form .submission-consent {
+    margin: 16px 0;
+}
+
+.foodka-contact-form .submission-consent .wpcf7-list-item {
+    display: block;
+    margin: 0;
+}
+
+.foodka-contact-form .submission-consent label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+.foodka-contact-form input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #123d2c;
+    cursor: pointer;
+}
+
+.foodka-contact-form .wpcf7-list-item-label {
+    flex: 1;
+}
+
+
+/* Submit Button */
+
+.foodka-contact-form input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    min-height: 48px;
+    padding: 13px 25px;
+    background: #123d2c;
+    color: #ffffff;
+    border: 1px solid #123d2c;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.foodka-contact-form input[type="submit"]:hover {
+    background: #09291c;
+}
+
+.foodka-contact-form input[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* Validation Errors */
+
+.foodka-contact-form .wpcf7-not-valid-tip {
+    display: block;
+    margin-top: 6px;
+    color: #a01818;
+    font-size: 12px;
+}
+
+.foodka-contact-form .wpcf7-not-valid {
+    border-color: #a01818 !important;
+}
+
+
+/* Form Response */
+
+.foodka-contact-form .wpcf7-response-output {
+    margin: 18px 0 0 !important;
+    padding: 12px 15px !important;
+    border-radius: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.foodka-contact-form .wpcf7-form.sent .wpcf7-response-output {
+    background: #e4f4e8;
+    color: #123d2c;
+    border: 1px solid #123d2c;
+}
+
+.foodka-contact-form .wpcf7-form.invalid .wpcf7-response-output,
+.foodka-contact-form .wpcf7-form.failed .wpcf7-response-output,
+.foodka-contact-form .wpcf7-form.spam .wpcf7-response-output {
+    background: #fff1e8;
+    color: #a01818;
+    border: 1px solid #a01818;
+}
+
+
+/* Loading Spinner */
+
+.foodka-contact-form .wpcf7-spinner {
+    vertical-align: middle;
+    margin: 0 0 0 12px;
+}
+
+
+/* Responsive */
+
+@media (max-width: 767px) {
+
+    .foodka-contact-form {
+        margin-top: 24px;
+    }
+
+    .foodka-contact-form h3 {
+        font-size: 23px;
+    }
+
+    .foodka-contact-form input[type="submit"] {
+        min-height: 46px;
+    }
+       .connect-side{
+    width: auto;
+}
+
+}
+
 @media(max-width:760px) {
+    .connect-side{
+    width: auto;
+}
     .cover-hero {
         height: 660px
     }
@@ -6774,4 +7006,161 @@ footer .footer-contact .footer-email {
 }
 #discovery-results .editorial-card[hidden] {
     display: none !important;
+}
+#career-review:empty,
+#career-review[hidden] {
+    display: none !important;
+}
+
+#career-review.career-success {
+    display: block;
+    padding: 15px 18px;
+    margin-top: 20px;
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #1b5e20;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#career-review.career-error {
+    display: block;
+    padding: 15px 18px;
+    margin-top: 20px;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#career-form button[type="submit"]:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   Foodka Career - Contact Form 7
+========================================= */
+
+.career-form .wpcf7 {
+    width: 100%;
+}
+
+.career-form .wpcf7 form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+}
+
+.career-form .wpcf7 form p {
+    margin: 0;
+}
+
+.career-form .wpcf7 label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.career-form .wpcf7-form-control-wrap {
+    display: block;
+    margin-top: 7px;
+}
+
+.career-form input:not([type="submit"]):not([type="checkbox"]):not([type="hidden"]),
+.career-form select,
+.career-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #bfc5b8;
+    border-radius: 4px;
+    background: #fff;
+    font: inherit;
+    box-sizing: border-box;
+}
+
+.career-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.career-form input:focus,
+.career-form select:focus,
+.career-form textarea:focus {
+    outline: none;
+    border-color: #123c2e;
+}
+
+.career-form input[type="file"]::file-selector-button {
+    background: #123c2e;
+    color: #fff;
+    border: 0;
+    border-radius: 30px;
+    padding: 8px 14px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.career-form .wpcf7-list-item {
+    margin: 0;
+}
+
+.career-form .wpcf7-acceptance label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.career-form input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #123c2e;
+    flex-shrink: 0;
+}
+
+.career-form .wpcf7-submit {
+    width: auto;
+    background: #123c2e;
+    color: #fff;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 24px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.career-form .wpcf7-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.career-form .wpcf7-not-valid-tip {
+    color: #b91c1c;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.career-form .wpcf7-response-output {
+    margin: 10px 0 !important;
+    padding: 14px !important;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.career-form form.sent .wpcf7-response-output {
+    background: #e8f5e9;
+    border-color: #86c98b;
+    color: #166534;
+}
+
+.career-form form.invalid .wpcf7-response-output,
+.career-form form.failed .wpcf7-response-output,
+.career-form form.aborted .wpcf7-response-output {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
 }

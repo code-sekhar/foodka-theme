@@ -16,6 +16,7 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=20261128foodka">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261128foodka">
     <link rel="stylesheet" href="<?php bloginfo("template_directory"); ?>/assets/css/style.css">
+    <link rel="stylesheet" href="<?php bloginfo("template_directory"); ?>/assets/css/studio_style.css">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_IN">
     <meta property="og:site_name" content="Foodka Global">

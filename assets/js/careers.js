@@ -39,7 +39,7 @@ const careerRoles = [{
         skills: ['Strong coordination and problem-solving skills.', 'Comfort working with changing production schedules.', 'Production experience or relevant project examples.']
     }
 ];
-const careerEsc = s => String(s ? ? '').replace(/[&<>"']/g, c => ({
+const careerEsc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',

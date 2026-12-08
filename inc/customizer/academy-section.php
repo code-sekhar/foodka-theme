@@ -4,7 +4,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-function foodka_academy_customize_register($wp_customize) {
+function foodka_academy_section_customize_register($wp_customize) {
 
     // Register Academy Section
     $wp_customize->add_section(
@@ -155,5 +155,5 @@ function foodka_academy_customize_register($wp_customize) {
 
 add_action(
     'customize_register',
-    'foodka_academy_customize_register'
+    'foodka_academy_section_customize_register'
 );

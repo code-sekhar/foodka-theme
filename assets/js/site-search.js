@@ -1,7 +1,7 @@
 (() => {
     const dialog = document.querySelector('#site-search-dialog');
     if (!dialog) return;
-    const esc = s => String(s ? ? '').replace(/[&<>"']/g, c => ({
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
         '&': '&amp;',
         '<': '&lt;',
         '>': '&gt;',
